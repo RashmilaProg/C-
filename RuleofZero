@@ -1,0 +1,9 @@
+The Rule of Zero in C++ is a guideline that suggests if a class does not directly manage any resources (like raw pointers, file handles, or network connections), then you should avoid explicitly defining the special member functions: the destructor, copy constructor, copy assignment operator, move constructor, and move assignment operator. Instead, you should rely on the compiler-generated default versions of these functions. 
+Core Principle:
+The fundamental idea is to leverage Resource Acquisition Is Initialization (RAII) principles by using standard library types (like std::string, std::vector, std::unique_ptr, std::shared_ptr) or other well-designed classes that already handle resource management correctly. If all members of your class are themselves well-behaved types that manage their own resources, then the default member-wise operations provided by the compiler will likely be correct and sufficient for your class.
+Why follow the Rule of Zero:
+Reduced Complexity: Less code to write, debug, and maintain.
+Safety: Relies on well-tested and optimized compiler-generated code and standard library components, reducing the chance of resource leaks or incorrect behavior.
+Clarity: Clearly indicates that the class does not have complex resource management responsibilities.
+When to deviate:
+The Rule of Zero applies when your class doesn't manage resources directly. If your class does manage resources (e.g., it holds a raw pointer to dynamically allocated memory that it's responsible for freeing), then you must explicitly define the necessary special member functions (following the Rule of Three or Rule of Five, depending on C++ version) to ensure proper resource handling.
